@@ -1,0 +1,109 @@
+/* Twinspot Atelier — site styles. Palette matches the TWINSPOT night-gallery look. */
+:root {
+  --bg0: #080d1f;
+  --bg1: #101736;
+  --card: #141c3c;
+  --card-hi: #1b2550;
+  --edge: #2c3a72;
+  --gold: #f5c451;
+  --gold-deep: #c68f2a;
+  --cream: #f6eedb;
+  --ink: #070b18;
+  --muted: #a8b3d6;
+  --teal: #45d6c8;
+  --rose: #ff6f85;
+  --green: #6fe08a;
+  --ns-primary: #1f4a8a;
+  --ns-accent: #a8741d;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background:
+    radial-gradient(1100px 500px at 80% -10%, #2a2352 0%, transparent 60%),
+    radial-gradient(900px 500px at 0% 10%, #12224a 0%, transparent 55%),
+    var(--bg0);
+  color: var(--cream);
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.5;
+}
+.wrap { width: min(1220px, 94vw); margin: 0 auto; }
+.site-header { padding: 2.1rem 0 1.2rem; }
+.header-row { display: flex; gap: 1rem; align-items: flex-start; }
+.brand-mark {
+  width: 54px; height: 54px; flex: 0 0 54px; border-radius: 16px;
+  display: grid; place-items: center; font-size: 30px; color: var(--gold);
+  background: linear-gradient(145deg, #243066, #121a3c); border: 1px solid var(--edge);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+.eyebrow { margin: 0 0 0.25rem; text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.72rem; color: var(--gold); }
+h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: clamp(2.1rem, 4.4vw, 3.2rem); letter-spacing: -0.01em; }
+h1 span { color: var(--gold); font-style: italic; }
+.tagline { margin: 0.4rem 0 0; max-width: 68ch; color: var(--muted); }
+h2 { font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; margin: 0 0 0.35rem; }
+.studio-panel, .panel, .assistant {
+  background: linear-gradient(180deg, rgba(22, 30, 66, 0.94), rgba(14, 20, 46, 0.94));
+  border: 1px solid var(--edge); border-radius: 20px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
+}
+.studio-panel { padding: 1.1rem 1.2rem 1.2rem; }
+.stage-top { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; justify-content: space-between; margin-bottom: 0.85rem; }
+.scene-line { margin: 0; color: var(--muted); }
+.scene-line strong { color: var(--cream); }
+.stage-controls { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+.field-inline { display: flex; align-items: center; gap: 0.45rem; font-size: 0.86rem; color: var(--muted); }
+select, input {
+  background: #0d1430; color: var(--cream); border: 1px solid var(--edge);
+  border-radius: 10px; padding: 0.5rem 0.65rem; font: inherit; font-size: 0.9rem;
+}
+select:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.pill { padding: 0.34rem 0.7rem; border-radius: 999px; background: #1a2450; border: 1px solid var(--edge); color: var(--gold); font-size: 0.84rem; font-weight: 700; white-space: nowrap; }
+.btn {
+  border: 0; border-radius: 10px; padding: 0.55rem 0.95rem; font: inherit; font-weight: 700; cursor: pointer;
+  background: linear-gradient(180deg, var(--gold), var(--gold-deep)); color: #231803;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.btn:hover { filter: brightness(1.06); }
+.btn.ghost { background: #1a2450; color: var(--cream); border: 1px solid var(--edge); box-shadow: none; }
+.btn.ghost:hover { background: #222d60; }
+.twin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+.canvas-card { margin: 0; background: #0a1028; border: 1px solid var(--edge); border-radius: 14px; overflow: hidden; }
+.canvas-card figcaption {
+  padding: 0.45rem 0.75rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--gold); background: rgba(10, 16, 40, 0.9); border-bottom: 1px solid rgba(44, 58, 114, 0.6);
+}
+.canvas-card.copy figcaption { color: var(--teal); }
+.canvas-card canvas { display: block; width: 100%; height: auto; aspect-ratio: 900 / 620; background: #0b0724; }
+.canvas-card.copy canvas { cursor: crosshair; }
+.stage-hint { margin: 0.6rem 0 0.15rem; color: var(--muted); font-size: 0.88rem; }
+.status-line { margin: 0; padding: 0.5rem 0.7rem; border-radius: 10px; background: rgba(69, 214, 200, 0.09); border: 1px solid rgba(69, 214, 200, 0.28); color: #bdf3ec; font-size: 0.9rem; }
+.status-line.bad { background: rgba(255, 111, 133, 0.1); border-color: rgba(255, 111, 133, 0.32); color: #ffd3da; }
+.columns { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1rem; margin: 1rem 0; }
+.panel { padding: 1.05rem 1.15rem; }
+.panel-note { margin: 0 0 0.7rem; color: var(--muted); font-size: 0.88rem; }
+.diff-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.42rem; max-height: 360px; overflow: auto; }
+.diff { display: grid; grid-template-columns: auto 1fr auto; gap: 0.55rem; align-items: center; padding: 0.45rem 0.55rem; border-radius: 10px; background: #101838; border: 1px solid rgba(44, 58, 114, 0.65); }
+.diff.found { border-color: rgba(245, 196, 81, 0.6); background: rgba(245, 196, 81, 0.08); }
+.diff-tag { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.18rem 0.42rem; border-radius: 999px; background: #1c2756; color: var(--muted); }
+.diff.found .diff-tag { background: var(--gold); color: #2a1c03; }
+.diff-label { font-size: 0.9rem; }
+.diff-remove { background: transparent; border: 1px solid rgba(255, 111, 133, 0.4); color: #ffc2cd; border-radius: 8px; padding: 0.22rem 0.5rem; font-size: 0.76rem; cursor: pointer; }
+.diff-remove:hover { background: rgba(255, 111, 133, 0.16); }
+.studio-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.55rem; align-items: end; margin-bottom: 0.85rem; }
+.studio-form label { display: grid; gap: 0.25rem; font-size: 0.8rem; color: var(--muted); }
+.facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 0.7rem; font-size: 0.85rem; }
+.facts dt { color: var(--gold); font-weight: 700; }
+.facts dd { margin: 0; color: var(--muted); }
+.assistant { padding: 1.2rem 1.25rem 1.35rem; margin-bottom: 1rem; }
+.assistant h2 { font-size: 1.6rem; }
+.assistant-note { font-size: 0.82rem; color: var(--muted); }
+#assistant-status { font-size: 0.85rem; color: var(--muted); }
+.site-footer { padding: 0.4rem 0 2rem; color: var(--muted); font-size: 0.8rem; text-align: center; }
+@media (max-width: 860px) {
+  .twin, .columns, .studio-form { grid-template-columns: 1fr; }
+  .studio-form { align-items: stretch; }
+}
+/* Assistant-friendly overrides for generic button/heading styles above. */
+#agent-app button:hover { filter: none; }
+#agent-app h1, #agent-app h2, #agent-app h3 { font-family: inherit; letter-spacing: normal; }
