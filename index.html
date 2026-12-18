@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Twinspot Atelier — co-create a spot-the-difference scene</title>
   <meta name="description" content="Twinspot Atelier is an open agentic website for co-creating a spot-the-difference painting with a browser assistant.">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="assistant.css">
-  <script type="module" src="site.js"></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="assistant.css?v=4">
+  <script type="module" src="site.js?v=4"></script>
 </head>
 <body>
   <header class="topbar">
@@ -105,6 +105,7 @@
         </div>
         <p class="panel-note">Swap scenes, remove a detail, or add a difference in plain words.</p>
         <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <p class="assistant-cta"><button type="button" class="model-cta" data-model-settings>Connect a model</button><span>Use your own provider key. It stays in this browser.</span></p>
         <div id="agent-app">
           <div data-ns-slot="header"></div>
           <div class="assistant-panels">
@@ -134,5 +135,18 @@
       <p>Open Agentic Web Challenge entry · MIT License · <a href="https://github.com/LuisCorinthiano/twinspot-atelier">source</a></p>
     </div>
   </footer>
+<script>
+// Model settings stay out of the way until asked for.
+document.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest("[data-model-settings]");
+  if (!b) return;
+  var s = document.querySelector("#agent-app .ns-settings");
+  if (!s) return;
+  var opening = !s.classList.contains("user-open");
+  s.classList.toggle("user-open", opening);
+  if (opening) { s.open = true; b.textContent = "Hide model settings"; s.scrollIntoView({ block: "nearest" }); }
+  else { b.textContent = "Connect a model"; }
+});
+</script>
 </body>
 </html>

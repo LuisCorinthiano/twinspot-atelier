@@ -82,8 +82,8 @@
 /* Compact themed chat: no giant white box */
 #agent-app.ns-composed-app [data-ns-slot="chat"] > .ns-chat {
   width: 100%;
-  height: 362px !important;
-  max-height: 362px;
+  height: 292px !important;
+  max-height: 292px;
   min-height: 0 !important;
   background: var(--ns-bg) !important;
   border: 1px solid rgba(244, 236, 216, 0.12) !important;
@@ -363,3 +363,11 @@ body > dialog button { margin-right: 8px; }
   .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
   .assistant-review dd { margin-bottom: 8px; }
 }
+
+/* v4: keep raw runtime diagnostics and the settings wall out of the page until asked for */
+#agent-app .ns-action-status { display: none !important; }
+#agent-app .ns-settings { display: none !important; }
+#agent-app .ns-settings.user-open { display: block !important; border-top: 1px solid rgba(244, 236, 216, 0.12) !important; margin-top: 6px !important; padding-top: 6px !important; }
+.assistant-cta { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin: 0.45rem 0 0.4rem; font-family: "Trebuchet MS", "Segoe UI", sans-serif; font-size: 0.74rem; color: #9a9cb4; }
+.model-cta { font: inherit; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #e8b54a; background: transparent; border: 1px solid rgba(232, 181, 74, 0.45); border-radius: 999px; padding: 0.3rem 0.75rem; cursor: pointer; }
+.model-cta:hover { background: rgba(232, 181, 74, 0.12); border-color: #e8b54a; }
