@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "twinspot_atelier",
+      "front_man": "atelier_host",
+      "aliases": [
+        "twinspot_atelier",
+        "atelier_host"
+      ],
+      "url": "twinspot_atelier"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "brand": "Twinspot Atelier Assistant",
+  "networks": [
+    {
+      "name": "twinspot_atelier",
+      "front_man": "atelier_host",
+      "hocon": "./twinspot_atelier.network.json",
+      "description": "Ask about the Twinspot Atelier painting, swap scenes, and add, remove or reset differences on the copy.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What is in the current scene and which differences are still missing?",
+        "Swap to the Alchemist's Greenhouse and list its differences.",
+        "Recolor the palace dome on the Lantern Bazaar.",
+        "Remove the mirrored crescent moon from the Lantern Bazaar.",
+        "Reset this scene to its default differences.",
+        "Can you email me a high-resolution copy of this painting?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "No partner site is called from here. Other agent sites may call this network's shared read and shared write through the action bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "twinspot_atelier",
+    "front_man": "atelier_host",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f4a8a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "twinspot_atelier",
+        "front_man": "atelier_host",
+        "aliases": [
+          "twinspot_atelier",
+          "atelier_host"
+        ],
+        "url": "twinspot_atelier"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_scene_summary",
+      "list_differences",
+      "add_difference",
+      "remove_difference",
+      "swap_scene",
+      "reset_scene",
+      "add_difference_from_partner"
+    ]
+  }
+}

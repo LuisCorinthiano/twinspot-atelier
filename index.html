@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twinspot Atelier — co-create a spot-the-difference scene</title>
+  <meta name="description" content="Twinspot Atelier is an open agentic website for co-creating a spot-the-difference painting with a browser assistant.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <div class="brand-mark" aria-hidden="true">◐</div>
+      <div>
+        <p class="eyebrow">Open Agentic Website · Twinspot</p>
+        <h1>Twinspot <span>Atelier</span></h1>
+        <p class="tagline">Co-create a spot-the-difference painting in your browser. Compare the copy with the original, click what changed, and reshape the differences yourself.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="studio-panel" aria-labelledby="stage-heading">
+      <div class="stage-top">
+        <div>
+          <h2 id="stage-heading">The easel</h2>
+          <p class="scene-line"><strong id="scene-title">The Lantern Bazaar</strong> · <span id="scene-blurb"></span></p>
+        </div>
+        <div class="stage-controls">
+          <label class="field-inline" for="scene-picker">Scene
+            <select id="scene-picker" aria-label="Choose a scene"></select>
+          </label>
+          <span id="found-count" class="pill">0 of 0 found</span>
+          <button id="reset-scene" class="btn ghost" type="button">Reset scene</button>
+        </div>
+      </div>
+
+      <div class="twin">
+        <figure class="canvas-card">
+          <figcaption>Original</figcaption>
+          <canvas id="original-canvas" width="900" height="620" aria-label="Original painting"></canvas>
+        </figure>
+        <figure class="canvas-card copy">
+          <figcaption>Copy — click the differences</figcaption>
+          <canvas id="copy-canvas" width="900" height="620" aria-label="Copy of the painting with differences"></canvas>
+        </figure>
+      </div>
+      <p id="remaining-count" class="stage-hint">0 left to find.</p>
+      <p id="atelier-status" class="status-line" role="status" aria-live="polite">Pick a scene, then click differences on the copy.</p>
+    </section>
+
+    <div class="columns">
+      <section class="panel" aria-labelledby="diffs-heading">
+        <h2 id="diffs-heading">Differences</h2>
+        <p class="panel-note">Every active difference on the copy. Removing one is undone by <em>Reset scene</em>.</p>
+        <ul id="diff-list" class="diff-list"></ul>
+      </section>
+      <section class="panel studio-tools" aria-labelledby="tools-heading">
+        <h2 id="tools-heading">Studio tools</h2>
+        <p class="panel-note">Add a real difference to the copy: choose a target and how it changes. The same tools are exposed to the assistant as website actions.</p>
+        <form id="studio-form" class="studio-form">
+          <label>Target
+            <select id="studio-target" name="targetId"></select>
+          </label>
+          <label>Change
+            <select id="studio-kind" name="kind"></select>
+          </label>
+          <button class="btn" type="submit">Add difference</button>
+        </form>
+        <dl class="facts">
+          <dt>Scenes</dt><dd>Three paintings from the TWINSPOT collection (Lantern Bazaar, Alchemist's Greenhouse, Midnight Menagerie), painted live on canvas from original MIT-licensed code.</dd>
+          <dt>Linked network</dt><dd>Other agent sites can read this studio's scene summary and request one studio difference through the action bridge, with the visitor confirming in a window on this site.</dd>
+          <dt>What it cannot do</dt><dd>No accounts, payments, uploads or saved galleries: the studio is static and keeps state in this page only.</dd>
+        </dl>
+      </section>
+    </div>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Twinspot Atelier</h2>
+      <p>Ask what is in the scene, swap between the three paintings, list or remove differences, reset the scene, or add a recolored, mirrored, shifted or removed detail with the studio tools.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Studio changes are regular page state you can undo with Reset scene. Other agent sites calling this studio's network run in your browser on your key, and their adds need your confirmation here.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Twinspot Atelier · original paintings and code from TWINSPOT, MIT License · built for the Open Agentic Web Challenge.</p>
+    </div>
+  </footer>
+</body>
+</html>
